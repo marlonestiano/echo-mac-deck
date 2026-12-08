@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {allowedPeer,privateIP,validHost,validOrigin,sameSecret} from './security.mjs';
+test('aceita só loopback e a sub-rede local configurada',()=>{assert(allowedPeer('192.168.50.20','192.168.50.10','255.255.255.0'));assert(allowedPeer('127.0.0.1','192.168.50.10','255.255.255.0'));for(const ip of ['8.8.8.8','192.168.16.2','10.1.2.3','::1','::ffff:192.168.50.20'])assert(!allowedPeer(ip,'192.168.50.10','255.255.255.0'))});
+test('recusa DNS rebinding e host externo',()=>{assert(validHost('192.168.50.10:8766','192.168.50.10',8766,false));assert(!validHost('evil.test:8766','192.168.50.10',8766,true));assert(!validHost('localhost:8766','192.168.50.10',8766,false))});
+test('ações exigem origem exata, JSON e cabeçalho próprio',()=>{const headers={host:'192.168.50.10:8766',origin:'http://192.168.50.10:8766','x-dashboard':'1','content-type':'application/json'};assert(validOrigin({headers}));for(const change of [{origin:'https://evil.test'},{origin:'null'},{'content-type':'text/plain'},{'x-dashboard':undefined}])assert(!validOrigin({headers:{...headers,...change}}))});
+test('segredos e endereços públicos',()=>{assert(sameSecret('a','a'));assert(!sameSecret('a','bb'));assert(!sameSecret('a','b'));assert(!privateIP('172.32.1.1'));assert(!privateIP('100.64.1.1'))});

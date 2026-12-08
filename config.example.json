@@ -1,0 +1,64 @@
+{
+  "port": 8766,
+  "interface": "auto",
+  "python": "/usr/bin/python3",
+  "metricsIntervalMs": 2000,
+  "security": {
+    "pairing": true
+  },
+  "weather": {
+    "enabled": false,
+    "city": "Sua cidade",
+    "latitude": null,
+    "longitude": null,
+    "timezone": "auto"
+  },
+  "codexAlerts": false,
+  "disks": [
+    {
+      "path": "/",
+      "label": "SSD interno"
+    },
+    {
+      "path": null,
+      "label": "SSD externo"
+    }
+  ],
+  "apps": [
+    {
+      "id": "photoshop",
+      "label": "Photoshop",
+      "icon": "Ps",
+      "color": "#40b8ff",
+      "path": ""
+    },
+    {
+      "id": "illustrator",
+      "label": "Illustrator",
+      "icon": "Ai",
+      "color": "#ffb15b",
+      "path": ""
+    },
+    {
+      "id": "capcut",
+      "label": "CapCut",
+      "icon": "Cc",
+      "color": "#edf6ff",
+      "path": ""
+    },
+    {
+      "id": "safari",
+      "label": "Safari",
+      "icon": "Sf",
+      "color": "#7ecfff",
+      "path": ""
+    },
+    {
+      "id": "calculator",
+      "label": "Calculadora",
+      "icon": "Ca",
+      "color": "#9de3c8",
+      "path": ""
+    }
+  ]
+}

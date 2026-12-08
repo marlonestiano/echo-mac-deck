@@ -1,0 +1,111 @@
+/* Approved small-screen layout. Static surfaces; no glass engine or filters. */
+:root{color-scheme:dark}
+html,body{background:#0c1119;color:#f3f6fb}
+body{padding:12px;max-width:1100px}
+.dashboard-shell{position:relative;height:calc(100vh - 24px);min-height:324px;gap:12px}
+.toolbar{height:44px;gap:12px;flex-shrink:0}
+#clock{font-size:28px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.connection{gap:6px;margin-right:auto;font-size:14px;color:#b5c4d5;min-width:0}
+#status{white-space:nowrap}
+#statusDot{background:#d8ab72}#statusDot.online{background:#9be7cd}
+.toolbar-actions{gap:8px;flex-shrink:0}
+.toolbar-actions .icon-button{width:44px;min-width:44px;height:44px;min-height:44px;background:#1a2433;border:0;border-radius:12px}
+.weather-badge{height:44px;min-height:44px;min-width:0;padding:0 8px;background:transparent;border:0;display:flex;flex-direction:row;align-items:center;gap:10px;border-radius:12px}
+.weather-badge>span{font-size:22px;font-weight:550;line-height:1.2;white-space:nowrap;color:#f3f6fb}
+.weather-badge small{font-size:16px;line-height:1.2;color:#bdcbdb;white-space:nowrap}
+main{flex:1;min-height:0}
+#monitor{grid-template-rows:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.metric{padding:12px 16px;background:#192332;border:0;border-radius:16px;gap:7px}
+.metric label{font-size:23px;font-weight:550;color:#d8e1ed;line-height:1.2}
+.metric strong{font-size:44px;font-weight:650;line-height:1.1;letter-spacing:-1px;color:#f3f6fb;gap:5px}
+.metric .unit{font-size:21px;font-weight:450;color:#a9b8ca;letter-spacing:0}
+.bar{height:6px;background:#344052;border:0;border-radius:6px;box-shadow:none}
+.bar i,.purple i,.blue i{background:#94dfc5;border-radius:6px;box-shadow:none;transition:none}
+.lower{display:block;min-height:0}
+#disks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;height:100%}
+.storage{padding:12px 16px;border:0;border-radius:16px;background:#151e2a;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 6px auto;gap:7px 8px;align-items:center}
+.storage h2{font-size:20px;font-weight:500;color:#d8e1ed;line-height:1.2}
+.storage .disk-value{font-size:25px;font-weight:600;letter-spacing:0;gap:5px;justify-self:end}
+.storage .unit{font-size:19px;color:#f3f6fb}
+.storage .bar{grid-column:1 / -1}
+.storage .bar i{background:#849bb9}
+.storage small,.storage .disk-free{font-size:14px;font-weight:400;line-height:1.15;color:#a9b8ca}
+.storage .disk-free{text-align:right}
+#deck,#photoshop{gap:0}
+.apps,.ps-actions{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px}
+.app,.ps-action{grid-column:span 2;min-height:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:10px;background:#192332;border:0;border-radius:16px;text-align:center}
+.app:nth-child(n+4),.ps-action:nth-child(n+4){grid-column:span 3;flex-direction:row;gap:16px}
+.app .name,.ps-action strong{font-size:23px;font-weight:550;line-height:1.15;color:#f3f6fb;text-shadow:none}
+.app .icon,.app .icon.native-icon{width:40px;height:40px;min-height:0;flex-shrink:0;border:0;border-radius:10px;font-size:26px;font-weight:550;background:#082139}
+.app .icon.native-icon{background:transparent;border-radius:0}
+.app .icon.icon-vorssaint{padding:0}
+.ps-action svg{height:30px;width:30px;stroke-width:1.8;color:#b3d7f7}
+.ps-action>span{gap:0}.ps-action small{display:none}
+.ps-action[data-action="photoshop:save"]{background:#203c35}
+.ps-action[data-action="photoshop:save"] svg{color:#9be7cd}
+.ps-status{margin:6px 0 0;padding:6px 10px;border-radius:8px;background:#192332;color:#c7d5e5;font-size:15px;line-height:1.2;min-height:0}
+.bottom-nav{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;height:60px;min-height:60px}
+.bottom-nav button{min-width:0;min-height:60px;border:0;border-radius:14px;padding:8px;background:#17202c;color:#b5c2d3;font-size:23px;font-weight:550;display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
+.bottom-nav button.selected{background:#9be7cd;color:#122c25;border:0}
+.bottom-nav svg{width:23px;height:23px;flex-shrink:0}
+button:active{transform:none;filter:brightness(1.15)}
+button:disabled{filter:none;opacity:.45}
+button:focus-visible{outline:3px solid #9be7cd;outline-offset:-4px}
+#toast{bottom:86px;font-size:18px;box-shadow:none}
+.weather-panel,.codex-panel{background:#1b2939;border:0;box-shadow:none;border-radius:20px}
+.codex-overlay,.weather-overlay{background:#080d15ed}
+.codex-quota-meter{border:0}
+@media(max-width:650px){
+ body{padding:10px}.dashboard-shell{height:calc(100vh - 20px);gap:10px}
+ .toolbar{gap:8px}.connection{margin-right:auto}#status{display:none}#clock{font-size:25px}
+ .weather-badge{gap:6px;padding:0 5px}.weather-badge>span{font-size:20px}.weather-badge small{font-size:14px}
+ .metric{padding:10px}.metric label{font-size:20px}.metric strong{font-size:36px}.metric .unit{font-size:16px}
+ .storage{padding:10px}.storage h2{font-size:18px}.storage .disk-value{font-size:23px}.storage .unit{font-size:16px}
+ .bottom-nav button{font-size:19px;gap:7px}.bottom-nav svg{width:21px;height:21px}
+ .app .name,.ps-action strong{font-size:20px}
+}
+@media(max-height:360px) and (min-width:501px){
+ body{padding:8px}.dashboard-shell{height:calc(100vh - 16px);min-height:300px;gap:8px}
+ .bottom-nav,.bottom-nav button{height:54px;min-height:54px}
+ .metric{padding:9px 14px;gap:5px}.metric strong{font-size:38px}.metric label{font-size:21px}
+ .storage{padding:8px 14px;gap:5px 8px}.storage .disk-value{font-size:23px}
+ .app,.ps-action{gap:6px}.app .icon,.app .icon.native-icon{height:34px;width:34px}.ps-action svg{height:26px;width:26px}
+}
+@media(max-width:500px){
+ .dashboard-shell{min-height:600px}.toolbar{flex-wrap:wrap;height:auto;gap:8px}.connection{margin-right:auto}.weather-badge{order:3;width:100%;justify-content:flex-start}.toolbar-actions{margin-left:auto}
+ .metrics{gap:6px}.metric{padding:8px}.metric label{font-size:17px}.metric strong{font-size:27px}.metric .unit{font-size:12px;letter-spacing:-.3px}
+ #monitor{grid-template-rows:1fr 1.4fr}#disks{grid-template-columns:1fr}
+ .bottom-nav,.bottom-nav button{height:66px;min-height:66px}.bottom-nav button{flex-direction:column;font-size:14px;gap:4px}
+ .apps,.ps-actions{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+ .app,.ps-action,.app:nth-child(n+4),.ps-action:nth-child(n+4){grid-column:span 1;flex-direction:row;gap:8px}
+ .app:last-child,.ps-action:last-child{grid-column:span 2}.app .name,.ps-action strong{font-size:18px}
+}
+
+/* High usage is calculated from the real percentage, including RAM used/total. */
+.metric[data-high-usage="true"]{background:#4b1f29;box-shadow:inset 0 0 0 2px #ee6979}
+.metric[data-high-usage="true"] label,.metric[data-high-usage="true"] strong{color:#fff0f2}
+.metric[data-high-usage="true"] .unit{color:#ffd1d8}
+.metric[data-high-usage="true"] .bar{background:#793541}
+.metric[data-high-usage="true"] .bar i{background:#ff7585}
+
+/* Emoji library: only 24 local images on screen at a time. */
+.bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bottom-nav button{font-size:20px;gap:7px}.bottom-nav #monitorTab{font-size:18px}.bottom-nav svg{width:21px;height:21px}
+#emojis{display:flex;flex-direction:column;gap:6px;position:relative}
+.emoji-controls{display:flex;gap:8px;height:44px;flex-shrink:0}
+.emoji-controls select{min-width:0;background:#192332;color:#edf3ff;border:1px solid #344052;border-radius:12px;padding:0 10px;font:inherit;font-size:18px;height:44px}
+#emojiCategory{flex:1}#emojiTone{width:166px}#emojiSearchMac{background:#203c35;color:#c7f4e4;border:0;padding:0 15px;font-size:19px;white-space:nowrap}
+.emoji-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:6px}
+.emoji-key{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:11px;background:#192332;padding:3px;font-size:32px}
+.emoji-key img{width:34px;height:34px;object-fit:contain;pointer-events:none}.emoji-key.sent{background:#30594b;box-shadow:inset 0 0 0 2px #9be7cd}
+.emoji-empty{grid-column:1/-1;grid-row:1/-1;display:flex;align-items:center;justify-content:center;color:#bdcbdb;font-size:20px;text-align:center;margin:0;padding:12px}
+.emoji-pager{display:flex;align-items:center;gap:8px;height:44px;flex-shrink:0}.emoji-pager>button{height:44px;padding:0 12px;white-space:nowrap;border:0;background:#192332;font-size:18px}
+.emoji-feedback{min-width:0;flex:1;text-align:center;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+#emojiPage{font-size:15px;color:#c7d5e5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#emojiStatus{font-size:14px;color:#9be7cd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.emoji-credit{display:flex;align-items:center;justify-content:center;height:44px;min-width:32px;font-size:22px;color:#a9b8ca;text-decoration:none}
+#emojiPermission{position:absolute;inset:50px 0 50px;z-index:2;background:#172436f5;border:1px solid #56738c;border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;text-align:center;font-size:22px}
+#emojiAuthorize{padding:10px 20px;background:#9be7cd;color:#122c25;border:0;font-size:22px}
+@media(max-width:650px){.bottom-nav button,.bottom-nav #monitorTab{font-size:15px;flex-direction:column;gap:3px}.emoji-controls{gap:5px}.emoji-controls select{font-size:15px;padding:0 6px}#emojiTone{width:128px}#emojiSearchMac{font-size:16px;padding:0 9px}.emoji-key img{width:30px;height:30px}.emoji-pager{gap:5px}.emoji-pager>button{font-size:15px;padding:0 8px}#emojiStatus{font-size:12px}#emojiPage{font-size:13px}}
+@media(max-width:500px){.emoji-controls{height:auto;flex-wrap:wrap}#emojiCategory{flex-basis:55%}#emojiTone{flex:1}#emojiSearchMac{width:100%;height:44px}.emoji-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(44px,1fr))}#emojis{min-height:430px}.bottom-nav button,.bottom-nav #monitorTab{font-size:12px}}

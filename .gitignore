@@ -1,0 +1,24 @@
+# Local installation and generated state — never publish these.
+config.json
+pairing.json
+pairing-code.txt
+ACESSO.txt
+*.log
+.env
+.env.*
+!.env.example
+weather-cache.json
+codex-inbox/
+codex-alert-state.json
+codex-notify-previous.json
+cache/
+.build/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+native/RunningApps
+native/*.app/
+public/icons/
+*.heic
+*.HEIC
